@@ -5,6 +5,7 @@
   var ES = {
     "title": "Perichana · Receta de familia",
     "eyebrow": "Receta de familia",
+    "temp": "Página temporal",
     "lede": "Pimiento, tomate, huevo, atún y guindilla. Se echa sobre pan tostado. Pica.",
 
     "how-t": "Cómo se toma",
@@ -13,21 +14,20 @@
     "how2-h": "Échala sobre el pan",
     "how2-p": "Sobre una rebanada de pan tostado. No se unta.",
     "how3-h": "Dale un bocado",
-    "how3-p": "Pica, y de eso se trata. Si pica demasiado, más pan.",
+    "how3-p": "Pica, de eso se trata. Si pica demasiado, más pan.",
 
     "band-big": "Se echa. No se unta.",
     "band-small": "Una cucharada sobre el pan. No hace falta cuchillo.",
 
     "ing-t": "Ingredientes",
     "u-pepper": "pimiento", "n-pepper": "Verde, italiano",
-    "u-tomato": "bote", "n-tomato": "Tomate entero pelado, no triturado",
+    "u-tomato": "bote", "n-tomato": "Tomate entero pelado, no triturado (bote pequeño)",
     "u-tuna": "latas", "n-tuna": "Atún al natural, latas ovaladas",
     "u-eggs": "huevos", "n-eggs": "Cocidos",
-    "u-chilli": "guindillas", "n-chilli": "Del Faro, más su caldo",
+    "u-chilli": "guindillas", "n-chilli": "El Faro, más su caldo",
     "u-onion": "cebolla", "n-onion": "Mediana, o media grande",
     "u-garlic": "dientes", "n-garlic": "De ajo",
-    "u-taste": "Al gusto", "n-taste": "Sal · comino · aceite · vinagre",
-    "n-taste-list": "Sal<br>Comino<br>Aceite<br>Vinagre",
+    "u-taste": "Al gusto", "n-taste-list": "Sal<br>Comino<br>Aceite<br>Vinagre",
 
     "prep-t": "Preparación",
     "s1": "<strong>Cuece los huevos</strong> unos 10 minutos, enfríalos en agua fría y pélalos.",
@@ -40,7 +40,7 @@
     "k1t": "No tritures el huevo",
     "k1p": "Se vuelve pasta. Pícalo a mano o usa la trituradora a pulsos muy suaves. El atún tampoco va dentro.",
     "k2t": "Guindillas que piquen",
-    "k2p": "Las del Faro, o una marca que sepas que pica. Le dan la potencia, y su caldo también.",
+    "k2p": "Las de El Faro, o de una marca que sepas que pica. Le dan la potencia, y su caldo también.",
     "k3t": "Tomate entero, no triturado",
     "k3p": "Usa tomate entero de bote, no del triturado. Bote pequeño: espesa; bote grande: más líquida. Empieza con menos, siempre puedes añadir más.",
 
@@ -56,11 +56,16 @@
     "dl-p": "Esta página es temporal. Guárdate la receta en el móvil.",
     "dl-pdf": "Descargar PDF",
     "dl-img": "Guardar como imagen",
-    "share": "Compartir enlace"
+    "share": "Compartir enlace",
+    "credits": "Fotos: Wikimedia Commons, dominio público (tostada) y CC0 de Andy Li (garbanzos). Ilustraciones: originales.",
+    "alt-toast": "Dos rebanadas de pan tostado",
+    "alt-chickpeas": "Un bol de ensalada de garbanzos"
   };
 
   var EN_TITLE = document.title;
   var KEY = "perichana-lang";
+  var altNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-alt]"));
+  var altOriginal = altNodes.map(function (el) { return el.getAttribute("alt"); });
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
   var original = nodes.map(function (el) { return el.innerHTML; });
 
@@ -77,13 +82,22 @@
       var t = lang === "es" ? ES[el.getAttribute("data-i18n")] : undefined;
       el.innerHTML = t !== undefined ? t : original[i];
     });
+    altNodes.forEach(function (el, i) {
+      var t = lang === "es" ? ES[el.getAttribute("data-i18n-alt")] : undefined;
+      el.setAttribute("alt", t !== undefined ? t : altOriginal[i]);
+    });
     document.title = lang === "es" ? ES.title : EN_TITLE;
 
     var btn = document.getElementById("lang");
     if (btn) {
-      btn.textContent = lang === "es" ? "English" : "Español";
+      btn.textContent = lang === "es" ? "EN" : "ES";
       btn.lang = lang === "es" ? "en" : "es";
       btn.setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
+    }
+    var barDl = document.getElementById("bar-dl");
+    if (barDl) {
+      barDl.href = "receta-perichana-" + lang + ".pdf";
+      barDl.setAttribute("aria-label", lang === "es" ? "Descargar PDF" : "Download PDF");
     }
     var pdf = document.getElementById("dl-pdf");
     var png = document.getElementById("dl-png");

@@ -17,15 +17,21 @@
 <body>
 
 <header class="bar">
-  <span class="mark">Perichana</span>
-  <button class="lang" id="lang" type="button" lang="es" aria-label="Cambiar a español">Español</button>
+  <div class="brand">
+    <span class="mark">Perichana</span>
+    <span class="temp" data-i18n="temp">Temporary page</span>
+  </div>
+  <div class="bar-actions">
+    <button class="lang" id="lang" type="button" lang="es" aria-label="Cambiar a español">ES</button>
+    <a class="bar-dl" id="bar-dl" href="receta-perichana-en.pdf" download aria-label="Download PDF">↓ PDF</a>
+  </div>
 </header>
 
 <main>
 
   <section class="hero">
     <p class="eyebrow" data-i18n="eyebrow">Family recipe</p>
-    <h1><span>Peri</span><span>chana</span></h1>
+    <h1>Perichana</h1>
     <p class="lede" data-i18n="lede">Pepper, tomato, egg, tuna and hot peppers. Spooned over toasted bread. It's spicy.</p>
   </section>
 
@@ -59,7 +65,7 @@
     </ol>
   </section>
 
-  <section class="livery" aria-label="Rule">
+  <section class="livery">
     <img src="assets/ill/no-spread.svg" alt="" width="96" height="96">
     <p class="livery-big" data-i18n="band-big">Spoon it on. Don't spread it.</p>
     <p class="livery-small" data-i18n="band-small">A spoonful over the bread. No knife needed.</p>
@@ -69,13 +75,13 @@
     <h2 id="ing-t" class="section-title"><span class="n">02</span> <span data-i18n="ing-t">Ingredients</span></h2>
     <ul class="specs">
       <li><span class="num">1</span><span class="unit" data-i18n="u-pepper">pepper</span><span class="name" data-i18n="n-pepper">Green, Italian</span></li>
-      <li><span class="num">1</span><span class="unit" data-i18n="u-tomato">can</span><span class="name" data-i18n="n-tomato">Whole peeled tomatoes, not crushed</span></li>
+      <li><span class="num">1</span><span class="unit" data-i18n="u-tomato">can</span><span class="name" data-i18n="n-tomato">Whole peeled tomatoes, not crushed (small can)</span></li>
       <li><span class="num">2</span><span class="unit" data-i18n="u-tuna">cans</span><span class="name" data-i18n="n-tuna">Natural tuna, oval cans</span></li>
       <li><span class="num">4</span><span class="unit" data-i18n="u-eggs">eggs</span><span class="name" data-i18n="n-eggs">Hard-boiled</span></li>
       <li><span class="num">8</span><span class="unit" data-i18n="u-chilli">hot peppers</span><span class="name" data-i18n="n-chilli">El Faro, plus their brine</span></li>
       <li><span class="num">1</span><span class="unit" data-i18n="u-onion">onion</span><span class="name" data-i18n="n-onion">Medium, or half a large one</span></li>
       <li><span class="num">3</span><span class="unit" data-i18n="u-garlic">cloves</span><span class="name" data-i18n="n-garlic">Garlic</span></li>
-      <li class="wide"><span class="unit" data-i18n="u-taste">To taste</span><span class="name big-name" data-i18n="n-taste">Salt · cumin · oil · vinegar</span></li>
+      <li class="taste"><span class="unit" data-i18n="u-taste">To taste</span><span class="name" data-i18n="n-taste-list">Salt<br>Cumin<br>Oil<br>Vinegar</span></li>
     </ul>
   </section>
 
@@ -131,12 +137,12 @@
     <h2 id="serve-t" class="section-title"><span class="n">04</span> <span data-i18n="serve-t">Ways to serve it</span></h2>
     <div class="serve-grid">
       <article>
-        <img class="tile" src="assets/ill/bite.svg" alt="" width="200" height="140">
+        <img class="tile photo" src="assets/photos/toast.jpg" alt="Two slices of toasted bread" data-i18n-alt="alt-toast" width="700" height="686" loading="lazy">
         <h3 data-i18n="serve1-h">On toast</h3>
         <p data-i18n="serve1-p">The classic. Toast some bread and spoon it on top.</p>
       </article>
       <article>
-        <img class="tile" src="assets/ill/lunchbox.svg" alt="" width="200" height="140">
+        <img class="tile photo" src="assets/photos/chickpeas.jpg" alt="A bowl of chickpea salad" data-i18n-alt="alt-chickpeas" width="700" height="525" loading="lazy">
         <h3 data-i18n="serve2-h">Office lunchbox</h3>
         <p data-i18n="serve2-p">Drain a jar of chickpeas or beans, put them in a tupper and spoon the perichana on top. Instant salad.</p>
       </article>
@@ -162,6 +168,7 @@
 <footer class="foot">
   <span class="mark">Perichana</span>
   <span data-i18n="eyebrow">Family recipe</span>
+  <p class="credits" data-i18n="credits">Photos: Wikimedia Commons, public domain (toast) and CC0 by Andy Li (chickpeas). Illustrations: original.</p>
 </footer>
 
 <script src="i18n.js"></script>
